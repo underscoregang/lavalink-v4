@@ -1,0 +1,19 @@
+services:
+  lavalink:
+    build: .
+    restart: unless-stopped
+    environment:
+      SERVER_PORT: "2000"
+      SERVER_ADDRESS: "0.0.0.0"
+      LAVALINK_SERVER_PASSWORD: "${LAVALINK_PASSWORD:?Set LAVALINK_PASSWORD}"
+      PLUGINS_YOUTUBE_OAUTH_ENABLED: "false"
+      PLUGINS_LAVASRC_SOURCES_SPOTIFY: "false"
+      JAVA_TOOL_OPTIONS: "-Xms256m -Xmx1g"
+    expose:
+      - "2000"
+    networks:
+      - dokploy-network
+
+networks:
+  dokploy-network:
+    external: true
