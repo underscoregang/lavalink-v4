@@ -2,7 +2,24 @@
 
 Repository: https://github.com/underscoregang/lavalink-v4 (default branch: develop)
 
-The original repository has no Lavalink.jar (the .gitignore excludes JAR files) and no Dockerfile. This bundle provides a Dockerfile using the Lavalink 4.2.2 image. `application.yml` is a direct copy of the repo's configuration. The Compose environment overrides password and disables YouTube OAuth and Spotify sources by default until configured.
+The original repository has no Lavalink.jar (the .gitignore excludes JAR files) and no Dockerfile. This bundle provides a Dockerfile using the Lavalink 4.2.2 image. `application.yml` is a direct copy of the repo's configuration. The Compose environment overrides `application.yml` with the variables listed in `.env.example`:
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `LAVALINK_PASSWORD` | (required) | Password your bot uses to connect |
+| `YOUTUBE_PLUGIN_VERSION` | `f45bbb7a…` (commit hash) | youtube-plugin version |
+| `YOUTUBE_PLUGIN_SNAPSHOT` | `true` | `true` for a commit-hash snapshot, `false` for a release version |
+| `LAVASRC_PLUGIN_VERSION` | `4.8.3` | lavasrc-plugin version |
+| `LAVASRC_PLUGIN_SNAPSHOT` | `false` | `true` for a snapshot build |
+| `YOUTUBE_OAUTH_ENABLED` | `true` | Enable YouTube OAuth |
+| `YOUTUBE_OAUTH_REFRESH_TOKEN` | empty | YouTube OAuth refresh token |
+| `YOUTUBE_OAUTH_SKIP_INITIALIZATION` | `true` | Skip the OAuth device-code flow at startup |
+| `SPOTIFY_ENABLED` | `false` | Enable the Spotify source |
+| `SPOTIFY_CLIENT_ID` / `SPOTIFY_CLIENT_SECRET` | empty | Spotify app credentials |
+| `SPOTIFY_COUNTRY_CODE` | `US` | Spotify market |
+| `JAVA_TOOL_OPTIONS` | `-Xms256m -Xmx1g` | JVM memory |
+
+Plugin downloads come from `maven.lavalink.dev/snapshots` when the snapshot flag is `true` and from `maven.lavalink.dev/releases` when it is `false`. Because the plugins are set from the environment, the `lavalink.plugins` list in `application.yml` is not used when deploying with Compose.
 
 ## Option 1: VPS clone and build
 

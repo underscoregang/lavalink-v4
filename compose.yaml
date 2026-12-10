@@ -6,9 +6,28 @@ services:
       SERVER_PORT: "2000"
       SERVER_ADDRESS: "0.0.0.0"
       LAVALINK_SERVER_PASSWORD: "${LAVALINK_PASSWORD:?Set LAVALINK_PASSWORD}"
-      PLUGINS_YOUTUBE_OAUTH_ENABLED: "false"
-      PLUGINS_LAVASRC_SOURCES_SPOTIFY: "false"
-      JAVA_TOOL_OPTIONS: "-Xms256m -Xmx1g"
+
+      # Plugins. Setting any list item here replaces the whole lavalink.plugins list
+      # from application.yml, so both plugins are always declared together.
+      # No repository is set: snapshot=true downloads from maven.lavalink.dev/snapshots,
+      # snapshot=false from maven.lavalink.dev/releases.
+      LAVALINK_PLUGINS_0_DEPENDENCY: "dev.lavalink.youtube:youtube-plugin:${YOUTUBE_PLUGIN_VERSION:-f45bbb7aebfcbc1c553769e04af6cd43afa8b7c3}"
+      LAVALINK_PLUGINS_0_SNAPSHOT: "${YOUTUBE_PLUGIN_SNAPSHOT:-true}"
+      LAVALINK_PLUGINS_1_DEPENDENCY: "com.github.topi314.lavasrc:lavasrc-plugin:${LAVASRC_PLUGIN_VERSION:-4.8.3}"
+      LAVALINK_PLUGINS_1_SNAPSHOT: "${LAVASRC_PLUGIN_SNAPSHOT:-false}"
+
+      # YouTube OAuth
+      PLUGINS_YOUTUBE_OAUTH_ENABLED: "${YOUTUBE_OAUTH_ENABLED:-true}"
+      PLUGINS_YOUTUBE_OAUTH_REFRESHTOKEN: "${YOUTUBE_OAUTH_REFRESH_TOKEN:-}"
+      PLUGINS_YOUTUBE_OAUTH_SKIPINITIALIZATION: "${YOUTUBE_OAUTH_SKIP_INITIALIZATION:-true}"
+
+      # Spotify (LavaSrc)
+      PLUGINS_LAVASRC_SOURCES_SPOTIFY: "${SPOTIFY_ENABLED:-false}"
+      PLUGINS_LAVASRC_SPOTIFY_CLIENTID: "${SPOTIFY_CLIENT_ID:-}"
+      PLUGINS_LAVASRC_SPOTIFY_CLIENTSECRET: "${SPOTIFY_CLIENT_SECRET:-}"
+      PLUGINS_LAVASRC_SPOTIFY_COUNTRYCODE: "${SPOTIFY_COUNTRY_CODE:-US}"
+
+      JAVA_TOOL_OPTIONS: "${JAVA_TOOL_OPTIONS:--Xms256m -Xmx1g}"
     expose:
       - "2000"
     networks:
