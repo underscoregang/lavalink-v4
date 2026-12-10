@@ -95,8 +95,8 @@ plugins:
     enabled: true
     oauth:
       enabled: true
-      refreshToken: YOUR_REFRESH_TOKEN
-      skipInitialization: true
+      refreshToken: 
+      skipInitialization: false
     remoteCipher:
       url: https://cipher.kikkia.dev/
       userAgent: lavalink-server
